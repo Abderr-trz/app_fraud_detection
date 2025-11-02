@@ -81,7 +81,4 @@ storage:
 
 security:
   # Token requis pour effectuer la réinitialisation via le dashboard
-  # Ne pas stocker de secret en dur dans le dépôt.
-  # Si la variable d'environnement RESET_TOKEN est définie, elle sera utilisée.
-  # Sinon, laissez vide pour forcer la configuration locale.
-  reset_token: ""
+  reset_token: "123"

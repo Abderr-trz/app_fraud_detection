@@ -301,8 +301,7 @@ def main():
     st.sidebar.markdown("---")
     st.sidebar.header("🔄 Réinitialisation Système")
     security_cfg = data_manager.config.get("security", {})
-    # Préférence à la variable d'environnement pour le token (ne pas stocker en dur)
-    reset_token_cfg = os.getenv("RESET_TOKEN") or security_cfg.get("reset_token", "")
+    reset_token_cfg = security_cfg.get("reset_token", "")
 
     with st.sidebar.expander("Options de réinitialisation", expanded=False):
         responsible_user = st.text_input("Utilisateur responsable", key="reset_user")

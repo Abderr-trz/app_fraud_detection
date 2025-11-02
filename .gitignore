@@ -1,33 +1,37 @@
-# Environnements et dépendances
-venv/
-.env
-.python-version
-
-# Caches et artefacts Python
+# === Python & venv ===
 __pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.env
+.env*
 .pytest_cache/
-*.pyc
-*.pyo
-*.pyd
-
-# Logs et fichiers temporaires
-logs/
-*.log
-*.tmp
-backups/
-*.zip
-
-# Données locales non versionnées
-data/lake/
-database/transactions.db
-data/raw/*.csv
-data/processed/*.csv
-results/*.csv
-
-# Outils et frameworks
-.streamlit/
 .ipynb_checkpoints/
+*.log
 
-# OS spécifiques
+# === OS/IDE ===
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
+# === Project-specific large artifacts ===
+# Datasets (ne pas versionner sur GitHub)
+data/raw/*.csv
+data/processed/*.csv
+data/lake/predictions/*.csv
+results/
+
+# Modèles (utiliser Git LFS si besoin)
+models/*.pkl
+
+# Bases de données locales
+database/*.db
+
+# Compilés / caches des modules du projet
+dashboard/__pycache__/
+src/__pycache__/
+tests/__pycache__/
+scripts/__pycache__/
+kafka_streaming/__pycache__/
