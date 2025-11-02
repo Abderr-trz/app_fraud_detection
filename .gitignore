@@ -1,0 +1,33 @@
+# Environnements et dépendances
+venv/
+.env
+.python-version
+
+# Caches et artefacts Python
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs et fichiers temporaires
+logs/
+*.log
+*.tmp
+backups/
+*.zip
+
+# Données locales non versionnées
+data/lake/
+database/transactions.db
+data/raw/*.csv
+data/processed/*.csv
+results/*.csv
+
+# Outils et frameworks
+.streamlit/
+.ipynb_checkpoints/
+
+# OS spécifiques
+.DS_Store
+Thumbs.db

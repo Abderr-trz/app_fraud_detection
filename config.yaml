@@ -1,0 +1,87 @@
+project:
+  name: "Fraud Detection System"
+  version: "1.0.0"
+
+paths:
+  data:
+    raw: "data/raw/transactions.csv"
+    train: "data/processed/train.csv"
+    test: "data/processed/test.csv"
+    validation: "data/processed/validation.csv"
+    results: "results/predictions.csv"
+  
+  database: "database/transactions.db"
+  
+  models:
+    logistic: "models/logistic_regression.pkl"
+    random_forest: "models/random_forest.pkl"
+    best: "models/best_model.pkl"
+    scaler: "models/scaler.pkl"
+  
+  reports:
+    figures: "reports/figures"
+
+data:
+  split_ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  random_state: 42
+  target_column: isFraud
+  features:
+    numeric:
+      - step
+      - amount
+      - oldbalanceOrg
+      - newbalanceOrig
+      - oldbalanceDest
+      - newbalanceDest
+    categorical:
+      - type
+
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 20
+    min_samples_split: 10
+    min_samples_leaf: 4
+    random_state: 42
+    n_jobs: -1
+  
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+    solver: 'lbfgs'
+
+  # Seuil de décision pour l'inférence temps réel (probabilité >= seuil => fraude)
+  inference_threshold: 0.20
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topics:
+    transactions: "financial-transactions"
+    predictions: "fraud-predictions"
+
+dashboard:
+  host: "localhost"
+  port: 8501
+  refresh_rate: 2
+  time_window: 60
+
+streaming:
+  # Proportion de fraudes dans le flux simulé (pour tests)
+  fraud_ratio: 0.05
+  # Source de données pour le producteur: train | combined | raw
+  source: raw
+
+storage:
+  data_lake:
+    root: "data/lake"
+    format: "parquet"
+
+security:
+  # Token requis pour effectuer la réinitialisation via le dashboard
+  # Ne pas stocker de secret en dur dans le dépôt.
+  # Si la variable d'environnement RESET_TOKEN est définie, elle sera utilisée.
+  # Sinon, laissez vide pour forcer la configuration locale.
+  reset_token: ""
